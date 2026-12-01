@@ -1,4 +1,4 @@
-const { existsSync, symlinkSync } = require('node:fs');
+const { existsSync, symlinkSync } = require('fs')
 
 const Kafka = require('./src')
 const PartitionAssigners = require('./src/consumer/assigners')
@@ -35,7 +35,11 @@ module.exports = {
  * Hack: `@nestjs/microservices` tries to load `kafkajs` explicitly.
  * Since `kafkajs-fixes` is a fork, create a symlink so it can be loaded.
  */
-const rootPath = __dirname.replace('-fixes', '');
+const rootPath = __dirname.replace('-fixes', '')
 if (!existsSync(rootPath)) {
-  symlinkSync(__dirname, rootPath);
+  try {
+    symlinkSync(__dirname, rootPath)
+  } catch {
+    // Ignore
+  }
 }
